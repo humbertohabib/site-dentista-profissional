@@ -1,0 +1,26 @@
+{
+  "name": "site-dentista-mvp",
+  "version": "1.0.0",
+  "description": "MVP de site profissional para dentista em pt-BR, preparado para Render.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "dentista",
+    "odontologia",
+    "render",
+    "express",
+    "ejs"
+  ],
+  "author": "OpenAI Codex",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

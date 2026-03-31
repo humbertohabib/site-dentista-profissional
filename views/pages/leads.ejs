@@ -1,0 +1,52 @@
+﻿<%- include("../partials/head", { title: `Leads | ${site.brand}` }) %>
+<%- include("../partials/header") %>
+
+<main class="admin-page">
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Painel simples</p>
+        <h1>Solicitações recebidas em memória</h1>
+        <p>
+          Esta rota existe para validar o MVP localmente. Em produção, o ideal é
+          integrar com e-mail, CRM ou banco persistente.
+        </p>
+      </div>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>E-mail</th>
+              <th>Melhor horário</th>
+              <th>Mensagem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!leads.length) { %>
+              <tr>
+                <td colspan="6">Nenhuma solicitação recebida até o momento.</td>
+              </tr>
+            <% } %>
+
+            <% leads.forEach((lead) => { %>
+              <tr>
+                <td><%= new Date(lead.createdAt).toLocaleString("pt-BR") %></td>
+                <td><%= lead.name %></td>
+                <td><%= lead.phone %></td>
+                <td><%= lead.email || "-" %></td>
+                <td><%= lead.preferredTime || "-" %></td>
+                <td><%= lead.message %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include("../partials/footer") %>

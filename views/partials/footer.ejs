@@ -1,0 +1,30 @@
+﻿<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand"><%= site.brand %></p>
+      <p><%= site.dentist %> • <%= site.cro %></p>
+      <p><%= site.address %></p>
+    </div>
+
+    <div>
+      <p class="footer-title">Contato</p>
+      <a href="tel:+<%= site.phoneLink %>"><%= site.phoneDisplay %></a>
+      <a href="mailto:<%= site.email %>"><%= site.email %></a>
+    </div>
+
+    <div>
+      <p class="footer-title">Horários</p>
+      <% site.hours.forEach((item) => { %>
+        <p><%= item %></p>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <%= year %> <%= site.brand %>. Todos os direitos reservados.</p>
+    <a href="#topo">Voltar ao topo</a>
+  </div>
+</footer>
+<script src="/scripts/main.js"></script>
+</body>
+</html>
